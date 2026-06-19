@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bravo Fashion House — Elegant custom-made designs blending African style, quality, and sophistication.">
+    <title>Bravo Fashion House | Fashion Crafted For Confidence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ══════════════════════════════
+           TOKENS
+        ══════════════════════════════ */
+        :root {
+            --black:      #0D0D0D;
+            --white:      #FFFFFF;
+            --gold:       #C9A84C;
+            --gold-lt:    #E8D5A3;
+            --gold-dk:    #9A7030;
+            --cream:      #F7F3ED;
+            --dark:       #1A1A1A;
+            --gray:       #888888;
+            --mid:        #555555;
+            --font-d: 'Cormorant Garamond', Georgia, serif;
+            --font-b: 'Jost', system-ui, sans-serif;
+            --ease: 0.42s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        /* ══════════════════════════════
+           BASE
+        ══════════════════════════════ */
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; font-size:16px; }
+        body { font-family:var(--font-b); color:var(--black); background:var(--white);
+               overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+        img  { display:block; width:100%; object-fit:cover; }
+        a    { text-decoration:none; color:inherit; }
+
+        /* ══════════════════════════════
+           NAV
+        ══════════════════════════════ */
+        .nav {
+            position:fixed; top:0; left:0; right:0; z-index:1000;
+            padding:1.4rem 4rem;
+            display:flex; align-items:center; justify-content:space-between;
+            transition:background var(--ease), padding var(--ease), border var(--ease);
+        }
+        .nav.scrolled {
+            background:rgba(13,13,13,0.97);
+            backdrop-filter:blur(14px);
+            padding:0.9rem 4rem;
+            border-bottom:1px solid rgba(201,168,76,0.18);
+        }
+        .nav-logo {
+            font-family:var(--font-d); font-size:1.25rem; font-weight:600;
+            color:var(--white); letter-spacing:0.1em; text-transform:uppercase;
+        }
+        .nav-logo span { color:var(--gold); }
+        .nav-links { display:flex; align-items:center; gap:2.25rem; list-style:none; }
+        .nav-links a {
+            font-size:0.7rem; font-weight:500; letter-spacing:0.16em;
+            text-transform:uppercase; color:rgba(255,255,255,0.8);
+            position:relative; padding-bottom:2px;
+            transition:color var(--ease);
+        }
+        .nav-links a::after {
+            content:''; position:absolute; bottom:0; left:0;
+            width:0; height:1px; background:var(--gold);
+            transition:width var(--ease);
+        }
+        .nav-links a:hover { color:var(--gold); }
+        .nav-links a:hover::after { width:100%; }
+        .nav-cta {
+            font-size:0.68rem !important;
+            color:var(--black) !important;
+            background:var(--gold);
+            padding:0.65rem 1.5rem;
+            letter-spacing:0.14em;
+            transition:background var(--ease) !important;
+        }
+        .nav-cta::after { display:none !important; }
+        .nav-cta:hover { background:var(--gold-lt) !important; color:var(--black) !important; }
+        .nav-burger {
+            display:none; flex-direction:column; gap:5px;
+            cursor:pointer; padding:4px;
+        }
+        .nav-burger span {
+            display:block; width:24px; height:1.5px;
+            background:var(--white); transition:var(--ease);
+        }
+
+        /* Mobile overlay */
+        .mobile-menu {
+            display:none; position:fixed; inset:0;
+            background:var(--black); z-index:999;
+            flex-direction:column; align-items:center; justify-content:center; gap:2.5rem;
+        }
+        .mobile-menu.open { display:flex; }
+        .mobile-menu a {
+            font-family:var(--font-d); font-size:2.5rem; font-weight:300;
+            color:var(--white); font-style:italic; transition:color var(--ease);
+        }
+        .mobile-menu a:hover { color:var(--gold); }
+
+        /* ══════════════════════════════
+           HERO
+        ══════════════════════════════ */
+        .hero {
+            position:relative; width:100%; height:100vh; min-height:620px;
+            background:var(--black);
+            display:grid; grid-template-columns:1fr 1fr;
+            overflow:hidden;
+        }
+        .hero-content {
+            position:relative; z-index:2;
+            display:flex; flex-direction:column; justify-content:center;
+            padding:9rem 4rem 5rem 6rem;
+        }
+        .hero-eyebrow {
+            display:flex; align-items:center; gap:1rem;
+            margin-bottom:2rem;
+            opacity:0; transform:translateY(20px);
+            animation:fadeUp 0.8s 0.3s forwards;
+        }
+        .hero-eyebrow::before {
+            content:''; display:block; width:2.5rem; height:1px; background:var(--gold);
+        }
+        .hero-eyebrow-txt {
+            font-size:0.68rem; font-weight:500; letter-spacing:0.26em;
+            text-transform:uppercase; color:var(--gold);
+        }
+        .hero-headline {
+            font-family:var(--font-d); font-weight:300;
+            font-size:clamp(3.2rem,5.2vw,5.8rem); line-height:1.06;
+            color:var(--white);
+            opacity:0; transform:translateY(30px);
+            animation:fadeUp 0.9s 0.5s forwards;
+        }
+        .hero-headline em { font-style:italic; font-weight:600; color:var(--gold-lt); }
+        .hero-rule {
+            width:0; height:1px;
+            background:linear-gradient(90deg, var(--gold), transparent);
+            margin:1.75rem 0;
+            animation:expandW 0.8s 1.05s forwards;
+        }
+        .hero-sub {
+            font-size:0.9rem; font-weight:300; line-height:1.85;
+            color:rgba(255,255,255,0.6); max-width:380px;
+            opacity:0; transform:translateY(18px);
+            animation:fadeUp 0.8s 1.15s forwards;
+        }
+        .hero-actions {
+            display:flex; gap:1.25rem; margin-top:2.75rem;
+            opacity:0; transform:translateY(18px);
+            animation:fadeUp 0.8s 1.35s forwards;
+        }
+        .hero-img {
+            position:relative; overflow:hidden;
+        }
+        .hero-img::before {
+            content:''; position:absolute; inset:0;
+            background:linear-gradient(to right, var(--black) 0%, transparent 35%);
+            z-index:1;
+        }
+        .hero-img img {
+            height:100%; width:100%; object-position:top center;
+            transform:scale(1.06);
+            animation:zoomOut 1.6s 0.2s forwards;
+        }
+        .hero-scroll {
+            position:absolute; bottom:2rem; left:6rem; z-index:3;
+            display:flex; align-items:center; gap:0.75rem;
+            opacity:0; animation:fadeUp 0.8s 1.9s forwards;
+        }
+        .hero-scroll-line {
+            width:1px; height:2.75rem;
+            background:linear-gradient(to bottom, var(--gold), transparent);
+            animation:pulse 2s 2.2s infinite;
+        }
+        .hero-scroll-txt {
+            font-size:0.6rem; font-weight:500; letter-spacing:0.22em;
+            text-transform:uppercase; color:rgba(255,255,255,0.45);
+            writing-mode:vertical-rl;
+        }
+
+        /* ══════════════════════════════
+           BUTTONS
+        ══════════════════════════════ */
+        .btn {
+            display:inline-flex; align-items:center; gap:0.5rem;
+            font-family:var(--font-b); font-size:0.7rem; font-weight:500;
+            letter-spacing:0.16em; text-transform:uppercase;
+            padding:0.95rem 1.9rem; cursor:pointer; border:none;
+            transition:var(--ease);
+        }
+        .btn-gold   { background:var(--gold); color:var(--black); }
+        .btn-gold:hover { background:var(--gold-lt); }
+        .btn-outline { background:transparent; color:var(--white); border:1px solid rgba(255,255,255,0.32); }
+        .btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+        .btn-dark   { background:var(--black); color:var(--white); }
+        .btn-dark:hover { background:var(--dark); }
+        .btn-arrow::after { content:'→'; transition:transform var(--ease); }
+        .btn-arrow:hover::after { transform:translateX(5px); }
+
+        /* ══════════════════════════════
+           UTILITIES
+        ══════════════════════════════ */
+        .pad   { padding:7rem 6rem; }
+        .pad-s { padding:5rem 6rem; }
+        .eyebrow {
+            display:flex; align-items:center; gap:0.9rem; margin-bottom:0.9rem;
+        }
+        .eyebrow::before {
+            content:''; display:block; width:1.75rem; height:1px; background:var(--gold);
+        }
+        .eyebrow-txt {
+            font-size:0.65rem; font-weight:500; letter-spacing:0.26em;
+            text-transform:uppercase; color:var(--gold);
+        }
+        .sec-title {
+            font-family:var(--font-d); font-size:clamp(2.4rem,3.8vw,3.75rem);
+            font-weight:300; line-height:1.14;
+        }
+        .sec-title em { font-style:italic; font-weight:600; }
+        .sec-title.lt  { color:var(--white); }
+
+        /* REVEAL */
+        .reveal {
+            opacity:0; transform:translateY(38px);
+            transition:opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.vis { opacity:1; transform:translateY(0); }
+        .d1 { transition-delay:0.1s; }
+        .d2 { transition-delay:0.2s; }
+        .d3 { transition-delay:0.3s; }
+        .d4 { transition-delay:0.4s; }
+
+        /* ══════════════════════════════
+           COLLECTIONS
+        ══════════════════════════════ */
+        .collections { background:var(--cream); }
+        .col-header {
+            display:flex; justify-content:space-between; align-items:flex-end;
+            margin-bottom:3.5rem;
+        }
+        .col-grid {
+            display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem;
+        }
+        .col-card {
+            position:relative; overflow:hidden; cursor:pointer;
+            aspect-ratio:3/4; background:var(--dark);
+        }
+        .col-card img { height:100%; transition:transform 0.85s cubic-bezier(0.4,0,0.2,1); }
+        .col-card:hover img { transform:scale(1.09); }
+        .col-overlay {
+            position:absolute; inset:0;
+            background:linear-gradient(to top, rgba(13,13,13,0.92) 0%, rgba(13,13,13,0.08) 58%);
+            transition:background var(--ease);
+        }
+        .col-card:hover .col-overlay {
+            background:linear-gradient(to top, rgba(13,13,13,0.97) 0%, rgba(13,13,13,0.28) 58%);
+        }
+        .col-body {
+            position:absolute; bottom:0; left:0; right:0; padding:2rem;
+            transform:translateY(6px); transition:transform var(--ease);
+        }
+        .col-card:hover .col-body { transform:translateY(0); }
+        .col-cat {
+            font-size:0.6rem; font-weight:500; letter-spacing:0.22em;
+            text-transform:uppercase; color:var(--gold); margin-bottom:0.4rem;
+        }
+        .col-name {
+            font-family:var(--font-d); font-size:1.7rem; font-weight:400;
+            color:var(--white); line-height:1.2;
+        }
+        .col-link {
+            display:inline-flex; align-items:center; gap:0.5rem;
+            font-size:0.6rem; font-weight:500; letter-spacing:0.15em;
+            text-transform:uppercase; color:var(--gold);
+            margin-top:0.65rem;
+            opacity:0; transform:translateY(6px);
+            transition:opacity var(--ease), transform var(--ease);
+        }
+        .col-card:hover .col-link { opacity:1; transform:translateY(0); }
+
+        /* ══════════════════════════════
+           ABOUT
+        ══════════════════════════════ */
+        .about { background:var(--black); }
+        .about-grid {
+            display:grid; grid-template-columns:1fr 1fr; gap:5.5rem; align-items:center;
+        }
+        .about-img-wrap { position:relative; }
+        .about-img-main { aspect-ratio:3/4; overflow:hidden; background:var(--dark); }
+        .about-badge {
+            position:absolute; bottom:-1.25rem; right:-1.25rem;
+            width:9.5rem; height:9.5rem; background:var(--gold);
+            display:flex; flex-direction:column;
+            align-items:center; justify-content:center; text-align:center; padding:1.25rem;
+        }
+        .about-badge-n {
+            font-family:var(--font-d); font-size:2.4rem; font-weight:600;
+            color:var(--black); line-height:1;
+        }
+        .about-badge-l {
+            font-size:0.58rem; font-weight:600; letter-spacing:0.1em;
+            text-transform:uppercase; color:var(--black); margin-top:0.25rem;
+        }
+        .about-body {
+            font-size:1rem; font-weight:300; line-height:1.95;
+            color:rgba(255,255,255,0.65); margin-top:1.75rem;
+        }
+        .about-stats {
+            display:grid; grid-template-columns:repeat(3,1fr); gap:2rem;
+            margin-top:3rem; padding-top:2.5rem;
+            border-top:1px solid rgba(255,255,255,0.09);
+        }
+        .stat-n {
+            font-family:var(--font-d); font-size:2.4rem; font-weight:600; color:var(--gold);
+        }
+        .stat-l {
+            font-size:0.67rem; font-weight:500; letter-spacing:0.1em;
+            text-transform:uppercase; color:rgba(255,255,255,0.4); margin-top:0.2rem;
+        }
+
+        /* ══════════════════════════════
+           FEATURES
+        ══════════════════════════════ */
+        .features { background:var(--white); }
+        .feat-header { text-align:center; margin-bottom:4rem; }
+        .feat-header .eyebrow { justify-content:center; }
+        .feat-header .eyebrow::before { display:none; }
+        .feat-header .eyebrow::after {
+            content:''; display:block; width:1.75rem; height:1px; background:var(--gold);
+        }
+        .feat-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.75rem; }
+        .feat-card {
+            padding:2.5rem 2rem;
+            border:1px solid rgba(13,13,13,0.07);
+            transition:border-color var(--ease), box-shadow var(--ease), transform var(--ease);
+        }
+        .feat-card:hover {
+            border-color:var(--gold);
+            box-shadow:0 10px 48px rgba(201,168,76,0.1);
+            transform:translateY(-5px);
+        }
+        .feat-icon { width:2.75rem; height:2.75rem; margin-bottom:1.5rem; }
+        .feat-icon svg { width:2rem; height:2rem; stroke:var(--gold); fill:none; stroke-width:1.5; }
+        .feat-title {
+            font-family:var(--font-d); font-size:1.35rem; font-weight:400;
+            color:var(--black); margin-bottom:0.7rem;
+        }
+        .feat-desc {
+            font-size:0.86rem; font-weight:300; line-height:1.85; color:var(--mid);
+        }
+
+        /* ══════════════════════════════
+           GALLERY
+        ══════════════════════════════ */
+        .gallery { background:var(--black); }
+        .gal-header {
+            display:flex; justify-content:space-between; align-items:flex-end;
+            margin-bottom:3rem;
+        }
+        .gal-grid { columns:3; column-gap:1rem; }
+        .gal-item {
+            break-inside:avoid; margin-bottom:1rem;
+            overflow:hidden; cursor:pointer; position:relative;
+        }
+        .gal-item img { display:block; width:100%; height:auto; transition:transform 0.85s cubic-bezier(0.4,0,0.2,1); }
+        .gal-ov {
+            position:absolute; inset:0; background:rgba(13,13,13,0);
+            display:flex; align-items:center; justify-content:center;
+            transition:background var(--ease);
+        }
+        .gal-ov svg {
+            width:2rem; height:2rem; stroke:var(--white); fill:none; stroke-width:1.5;
+            opacity:0; transform:scale(0.8);
+            transition:opacity var(--ease), transform var(--ease);
+        }
+        .gal-item:hover img { transform:scale(1.07); }
+        .gal-item:hover .gal-ov { background:rgba(13,13,13,0.52); }
+        .gal-item:hover .gal-ov svg { opacity:1; transform:scale(1); }
+
+        /* Lightbox */
+        .lightbox {
+            display:none; position:fixed; inset:0;
+            background:rgba(13,13,13,0.97); z-index:9999;
+            align-items:center; justify-content:center; padding:2rem;
+        }
+        .lightbox.on { display:flex; }
+        .lb-close {
+            position:absolute; top:1.5rem; right:1.75rem;
+            font-size:1.5rem; color:var(--white); cursor:pointer;
+            width:3rem; height:3rem; display:flex; align-items:center; justify-content:center;
+            transition:color var(--ease);
+        }
+        .lb-close:hover { color:var(--gold); }
+        .lb-img { max-width:88vw; max-height:88vh; object-fit:contain; width:auto; height:auto; }
+
+        /* ══════════════════════════════
+           TESTIMONIALS
+        ══════════════════════════════ */
+        .testimonials { background:var(--cream); }
+        .test-header { text-align:center; margin-bottom:4rem; }
+        .test-header .eyebrow { justify-content:center; }
+        .test-header .eyebrow::before { display:none; }
+        .test-header .eyebrow::after {
+            content:''; display:block; width:1.75rem; height:1px; background:var(--gold);
+        }
+        .test-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+        .test-card { background:var(--white); padding:2.5rem; position:relative; }
+        .test-q {
+            font-family:var(--font-d); font-size:4.5rem; font-weight:300;
+            color:var(--gold); line-height:0.5; margin-bottom:1rem;
+        }
+        .test-txt {
+            font-family:var(--font-d); font-size:1.0625rem; font-weight:400;
+            font-style:italic; line-height:1.85; color:var(--black);
+        }
+        .test-stars { display:flex; gap:3px; margin:1.4rem 0 1.5rem; }
+        .star { color:var(--gold); font-size:0.875rem; }
+        .test-author {
+            display:flex; align-items:center; gap:1rem;
+            padding-top:1.5rem; border-top:1px solid rgba(13,13,13,0.07);
+        }
+        .test-av {
+            width:3rem; height:3rem; border-radius:50%;
+            overflow:hidden; background:var(--dark); flex-shrink:0;
+        }
+        .test-name { font-size:0.8125rem; font-weight:500; color:var(--black); }
+        .test-role { font-size:0.7rem; font-weight:300; color:var(--gray); margin-top:0.2rem; }
+
+        /* ══════════════════════════════
+           PROCESS
+        ══════════════════════════════ */
+        .process { background:var(--black); }
+        .proc-header { text-align:center; margin-bottom:5rem; }
+        .proc-header .eyebrow { justify-content:center; }
+        .proc-header .eyebrow::before { display:none; }
+        .proc-header .eyebrow::after {
+            content:''; display:block; width:1.75rem; height:1px; background:var(--gold);
+        }
+        .proc-steps {
+            display:grid; grid-template-columns:repeat(4,1fr);
+            position:relative;
+        }
+        .proc-steps::before {
+            content:''; position:absolute; top:2rem; left:12.5%; right:12.5%; height:1px;
+            background:linear-gradient(90deg,var(--gold-dk),var(--gold),var(--gold-dk),var(--gold));
+            z-index:0;
+        }
+        .proc-step { text-align:center; padding:0 2rem; position:relative; z-index:1; }
+        .proc-num {
+            width:4rem; height:4rem; border:1px solid var(--gold);
+            display:flex; align-items:center; justify-content:center;
+            margin:0 auto 2rem; background:var(--black);
+        }
+        .proc-num-txt {
+            font-family:var(--font-d); font-size:1.2rem; font-weight:300; color:var(--gold);
+        }
+        .proc-title {
+            font-family:var(--font-d); font-size:1.5rem; font-weight:400;
+            color:var(--white); margin-bottom:0.75rem;
+        }
+        .proc-desc {
+            font-size:0.82rem; font-weight:300; line-height:1.85;
+            color:rgba(255,255,255,0.48);
+        }
+
+        /* ══════════════════════════════
+           CONTACT
+        ══════════════════════════════ */
+        .contact { background:var(--white); }
+        .con-grid {
+            display:grid; grid-template-columns:1fr 1.2fr; gap:5.5rem; align-items:start;
+        }
+        .con-title {
+            font-family:var(--font-d); font-size:2rem; font-weight:300;
+            color:var(--black); margin:1.5rem 0 1.1rem;
+        }
+        .con-body {
+            font-size:0.875rem; font-weight:300; line-height:1.85; color:var(--mid);
+        }
+        .con-details { margin-top:2.5rem; display:flex; flex-direction:column; gap:1.25rem; }
+        .con-detail { display:flex; align-items:center; gap:1rem; }
+        .con-ico {
+            width:2.5rem; height:2.5rem; background:var(--cream);
+            display:flex; align-items:center; justify-content:center; flex-shrink:0;
+        }
+        .con-ico svg { width:1.1rem; height:1.1rem; stroke:var(--gold); fill:none; stroke-width:1.5; }
+        .con-lbl {
+            font-size:0.62rem; font-weight:500; letter-spacing:0.16em;
+            text-transform:uppercase; color:var(--gray);
+        }
+        .con-val { font-size:0.875rem; font-weight:400; color:var(--black); }
+        .wa-btn {
+            display:inline-flex; align-items:center; gap:0.75rem;
+            background:#25D366; color:var(--white);
+            padding:0.9rem 1.75rem;
+            font-family:var(--font-b); font-size:0.72rem; font-weight:500;
+            letter-spacing:0.1em; text-transform:uppercase;
+            margin-top:2rem; transition:background var(--ease);
+        }
+        .wa-btn:hover { background:#1eba56; }
+        .wa-btn svg { width:1.2rem; height:1.2rem; fill:var(--white); }
+        .soc-links { display:flex; gap:0.875rem; margin-top:2rem; }
+        .soc-link {
+            width:2.5rem; height:2.5rem; border:1px solid rgba(13,13,13,0.14);
+            display:flex; align-items:center; justify-content:center;
+            transition:border-color var(--ease), background var(--ease);
+        }
+        .soc-link:hover { border-color:var(--gold); background:var(--gold); }
+        .soc-link svg { width:1rem; height:1rem; fill:var(--black); }
+
+        /* Form */
+        .con-form { display:flex; flex-direction:column; gap:1.2rem; }
+        .f-row { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+        .f-group { display:flex; flex-direction:column; gap:0.45rem; }
+        .f-label {
+            font-size:0.62rem; font-weight:500; letter-spacing:0.16em;
+            text-transform:uppercase; color:var(--mid);
+        }
+        .f-input, .f-sel, .f-ta {
+            font-family:var(--font-b); font-size:0.875rem; font-weight:300;
+            color:var(--black); background:var(--cream);
+            border:1px solid transparent; padding:0.9rem 1.1rem;
+            width:100%; outline:none; appearance:none;
+            transition:border-color var(--ease);
+        }
+        .f-input:focus, .f-sel:focus, .f-ta:focus { border-color:var(--gold); }
+        .f-ta { resize:vertical; min-height:140px; }
+        .f-submit { align-self:flex-start; }
+
+        /* ══════════════════════════════
+           FOOTER
+        ══════════════════════════════ */
+        .footer { background:var(--black); padding:4.5rem 6rem 2rem; }
+        .foot-top {
+            display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:4rem;
+            padding-bottom:3rem;
+            border-bottom:1px solid rgba(255,255,255,0.07);
+        }
+        .foot-logo {
+            font-family:var(--font-d); font-size:1.4rem; font-weight:600;
+            color:var(--white); letter-spacing:0.1em; text-transform:uppercase;
+        }
+        .foot-logo span { color:var(--gold); }
+        .foot-tag {
+            font-size:0.82rem; font-weight:300; line-height:1.85;
+            color:rgba(255,255,255,0.4); margin-top:1rem;
+        }
+        .foot-col-title {
+            font-size:0.62rem; font-weight:600; letter-spacing:0.22em;
+            text-transform:uppercase; color:var(--gold); margin-bottom:1.5rem;
+        }
+        .foot-links { list-style:none; display:flex; flex-direction:column; gap:0.75rem; }
+        .foot-links a {
+            font-size:0.82rem; font-weight:300;
+            color:rgba(255,255,255,0.5); transition:color var(--ease);
+        }
+        .foot-links a:hover { color:var(--gold); }
+        .foot-soc { display:flex; gap:0.75rem; margin-top:1.5rem; }
+        .foot-soc-link {
+            width:2.25rem; height:2.25rem; border:1px solid rgba(255,255,255,0.1);
+            display:flex; align-items:center; justify-content:center;
+            transition:border-color var(--ease), background var(--ease);
+        }
+        .foot-soc-link:hover { border-color:var(--gold); background:rgba(201,168,76,0.12); }
+        .foot-soc-link svg { width:0.875rem; height:0.875rem; fill:rgba(255,255,255,0.5); }
+        .foot-soc-link:hover svg { fill:var(--gold); }
+        .foot-bot {
+            display:flex; justify-content:space-between; align-items:center;
+            padding-top:2rem;
+        }
+        .foot-copy { font-size:0.74rem; font-weight:300; color:rgba(255,255,255,0.28); }
+        .foot-legal { display:flex; gap:2rem; }
+        .foot-legal a {
+            font-size:0.74rem; font-weight:300;
+            color:rgba(255,255,255,0.28); transition:color var(--ease);
+        }
+        .foot-legal a:hover { color:var(--gold); }
+
+        /* ══════════════════════════════
+           KEYFRAMES
+        ══════════════════════════════ */
+        @keyframes fadeUp {
+            to { opacity:1; transform:translateY(0); }
+        }
+        @keyframes expandW {
+            to { width:5rem; }
+        }
+        @keyframes zoomOut {
+            to { transform:scale(1); }
+        }
+        @keyframes pulse {
+            0%,100% { opacity:0.45; }
+            50%      { opacity:1; }
+        }
+
+        /* ══════════════════════════════
+           RESPONSIVE
+        ══════════════════════════════ */
+        @media (max-width:1100px) {
+            .pad  { padding:5.5rem 3rem; }
+            .pad-s{ padding:4rem 3rem; }
+            .footer{ padding:3.5rem 3rem 1.75rem; }
+            .feat-grid { grid-template-columns:repeat(2,1fr); }
+            .foot-top  { grid-template-columns:1fr 1fr; gap:2.5rem; }
+        }
+        @media (max-width:900px) {
+            .nav { padding:1.25rem 1.5rem; }
+            .nav.scrolled { padding:0.875rem 1.5rem; }
+            .nav-links  { display:none; }
+            .nav-burger { display:flex; }
+            /* Hero: stack & add bg */
+            .hero { grid-template-columns:1fr;
+                    background-image:url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&q=80&fit=crop');
+                    background-size:cover; background-position:top center; }
+            .hero::before {
+                content:''; position:absolute; inset:0;
+                background:rgba(13,13,13,0.78); z-index:1;
+            }
+            .hero-content { z-index:2; padding:7.5rem 2rem 4rem; }
+            .hero-img     { display:none; }
+            .hero-scroll  { left:2rem; }
+            .about-grid   { grid-template-columns:1fr; gap:3rem; }
+            .about-badge  { right:0; }
+            .col-grid     { grid-template-columns:repeat(2,1fr); }
+            .gal-grid     { columns:2; }
+            .test-grid    { grid-template-columns:1fr; }
+            .proc-steps   { grid-template-columns:repeat(2,1fr); gap:3rem; }
+            .proc-steps::before { display:none; }
+            .con-grid     { grid-template-columns:1fr; gap:3rem; }
+            .foot-top     { grid-template-columns:1fr; gap:2rem; }
+            .foot-bot     { flex-direction:column; gap:1rem; text-align:center; }
+            .foot-legal   { justify-content:center; flex-wrap:wrap; gap:1rem; }
+            .col-header   { flex-direction:column; align-items:flex-start; gap:1.5rem; }
+            .gal-header   { flex-direction:column; align-items:flex-start; gap:1.5rem; }
+        }
+        @media (max-width:600px) {
+            .pad  { padding:4rem 1.5rem; }
+            .pad-s{ padding:3rem 1.5rem; }
+            .footer{ padding:3rem 1.5rem 1.5rem; }
+            .hero-content  { padding:7rem 1.5rem 3.5rem; }
+            .hero-headline { font-size:clamp(2.6rem,9.5vw,4rem); }
+            .hero-actions  { flex-direction:column; align-items:flex-start; gap:1rem; }
+            .col-grid      { grid-template-columns:1fr; }
+            .feat-grid     { grid-template-columns:1fr; }
+            .gal-grid      { columns:1; }
+            .proc-steps    { grid-template-columns:1fr; gap:2.5rem; }
+            .f-row         { grid-template-columns:1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- MOBILE MENU ──────────────────── -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#collections" onclick="closeMob()">Collections</a>
+    <a href="#about"       onclick="closeMob()">About</a>
+    <a href="#gallery"     onclick="closeMob()">Gallery</a>
+    <a href="#testimonials"onclick="closeMob()">Testimonials</a>
+    <a href="#contact"     onclick="closeMob()">Contact</a>
+</div>
+
+<!-- NAV ──────────────────────────── -->
+<nav class="nav" id="nav">
+    <a href="#" class="nav-logo">Bravo <span>Fashion</span> House</a>
+    <ul class="nav-links">
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <div class="nav-burger" id="burger" onclick="toggleMob()">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-eyebrow">
+            <span class="hero-eyebrow-txt">Premium African Fashion</span>
+        </div>
+        <h1 class="hero-headline">
+            Fashion Crafted<br>For <em>Confidence</em>
+        </h1>
+        <div class="hero-rule"></div>
+        <p class="hero-sub">
+            Discover elegant custom-made designs that blend style, quality, and sophistication. Each piece tells your unique story.
+        </p>
+        <div class="hero-actions">
+            <a href="#collections" class="btn btn-gold btn-arrow">View Collections</a>
+            <a href="#contact"     class="btn btn-outline">Contact Us</a>
+        </div>
+    </div>
+    <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&h=1100&fit=crop&crop=top&q=85"
+             alt="Elegant fashion model in premium designer outfit">
+    </div>
+    <div class="hero-scroll">
+        <div class="hero-scroll-line"></div>
+        <span class="hero-scroll-txt">Scroll</span>
+    </div>
+</section>
+
+<!-- ══════════ COLLECTIONS ══════════ -->
+<section class="collections pad" id="collections">
+    <div class="col-header">
+        <div>
+            <div class="eyebrow reveal"><span class="eyebrow-txt">Our Expertise</span></div>
+            <h2 class="sec-title reveal d1">Explore Our <em>Collections</em></h2>
+        </div>
+        <a href="#contact" class="btn btn-dark btn-arrow reveal d2">View All</a>
+    </div>
+    <div class="col-grid">
+
+        <div class="col-card reveal d1">
+            <img src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=600&h=800&fit=crop&crop=top&q=80" alt="Men's Fashion">
+            <div class="col-overlay"></div>
+            <div class="col-body">
+                <div class="col-cat">Collection</div>
+                <div class="col-name">Men's Fashion</div>
+                <a href="#contact" class="col-link">Explore →</a>
+            </div>
+        </div>
+
+        <div class="col-card reveal d2">
+            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&h=800&fit=crop&crop=top&q=80" alt="Women's Fashion">
+            <div class="col-overlay"></div>
+            <div class="col-body">
+                <div class="col-cat">Collection</div>
+                <div class="col-name">Women's Fashion</div>
+                <a href="#contact" class="col-link">Explore →</a>
+            </div>
+        </div>
+
+        <div class="col-card reveal d3">
+            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&h=800&fit=crop&crop=top&q=80" alt="Native Wear">
+            <div class="col-overlay"></div>
+            <div class="col-body">
+                <div class="col-cat">Collection</div>
+                <div class="col-name">Native Wear</div>
+                <a href="#contact" class="col-link">Explore →</a>
+            </div>
+        </div>
+
+        <div class="col-card reveal d1">
+            <img src="https://images.unsplash.com/photo-1566479348866-46c92043c8a0?w=600&h=800&fit=crop&crop=top&q=80" alt="Luxury Occasion Wear">
+            <div class="col-overlay"></div>
+            <div class="col-body">
+                <div class="col-cat">Collection</div>
+                <div class="col-name">Luxury Occasion Wear</div>
+                <a href="#contact" class="col-link">Explore →</a>
+            </div>
+        </div>
+
+        <div class="col-card reveal d2">
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&h=800&fit=crop&crop=top&q=80" alt="Corporate Fashion">
+            <div class="col-overlay"></div>
+            <div class="col-body">
+                <div class="col-cat">Collection</div>
+                <div class="col-name">Corporate Fashion</div>
+                <a href="#contact" class="col-link">Explore →</a>
+            </div>
+        </div>
+
+        <div class="col-card reveal d3">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=800&fit=crop&crop=top&q=80" alt="Bespoke Designs">
+            <div class="col-overlay"></div>
+            <div class="col-body">
+                <div class="col-cat">Collection</div>
+                <div class="col-name">Bespoke Designs</div>
+                <a href="#contact" class="col-link">Explore →</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section class="about pad" id="about">
+    <div class="about-grid">
+        <div class="about-img-wrap reveal">
+            <div class="about-img-main">
+                <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=700&h=900&fit=crop&crop=top&q=80"
+                     alt="Bravo Fashion House Studio">
+            </div>
+            <div class="about-badge">
+                <span class="about-badge-n">5+</span>
+                <span class="about-badge-l">Years of Excellence</span>
+            </div>
+        </div>
+        <div>
+            <div class="eyebrow reveal"><span class="eyebrow-txt">Our Story</span></div>
+            <h2 class="sec-title lt reveal d1">Crafting <em>Elegance</em>,<br>Defining Style</h2>
+            <p class="about-body reveal d2">
+                At Bravo Fashion House, we believe fashion is more than clothing — it's a statement of confidence and individuality. Every design is crafted with attention to detail, quality fabrics, and expert tailoring to help our clients look their absolute best.
+            </p>
+            <p class="about-body reveal d3" style="margin-top:1rem;">
+                Founded on the principles of luxury and authenticity, we bring African elegance to every stitch — blending traditional craftsmanship with modern sophistication to create timeless pieces that transcend seasons.
+            </p>
+            <div class="about-stats reveal d2">
+                <div>
+                    <div class="stat-n">500+</div>
+                    <div class="stat-l">Happy Clients</div>
+                </div>
+                <div>
+                    <div class="stat-n">1K+</div>
+                    <div class="stat-l">Designs Created</div>
+                </div>
+                <div>
+                    <div class="stat-n">100%</div>
+                    <div class="stat-l">Custom Made</div>
+                </div>
+            </div>
+            <div style="margin-top:2.5rem;" class="reveal d3">
+                <a href="#contact" class="btn btn-gold btn-arrow">Start Your Order</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ FEATURES ══════════ -->
+<section class="features pad" id="features">
+    <div class="feat-header reveal">
+        <div class="eyebrow"><span class="eyebrow-txt">Why Choose Us</span></div>
+        <h2 class="sec-title" style="margin-top:0.5rem;">The <em>Bravo</em> Difference</h2>
+    </div>
+    <div class="feat-grid">
+
+        <div class="feat-card reveal d1">
+            <div class="feat-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+            </div>
+            <h3 class="feat-title">Custom Tailoring</h3>
+            <p class="feat-desc">Every outfit is made to your exact measurements, ensuring a perfect fit that flatters your unique body shape and personal style preferences.</p>
+        </div>
+
+        <div class="feat-card reveal d2">
+            <div class="feat-icon">
+                <svg viewBox="0 0 24 24">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+            </div>
+            <h3 class="feat-title">Premium Quality Fabrics</h3>
+            <p class="feat-desc">We source only the finest materials — from luxurious silk and lace to premium African prints — ensuring durability and elegance in every piece.</p>
+        </div>
+
+        <div class="feat-card reveal d3">
+            <div class="feat-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+            </div>
+            <h3 class="feat-title">Expert Craftsmanship</h3>
+            <p class="feat-desc">Our master tailors bring years of experience and an eye for detail, creating garments that are as beautiful inside as they are when worn.</p>
+        </div>
+
+        <div class="feat-card reveal d4">
+            <div class="feat-icon">
+                <svg viewBox="0 0 24 24">
+                    <rect x="1" y="3" width="15" height="13"/>
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                    <circle cx="5.5" cy="18.5" r="2.5"/>
+                    <circle cx="18.5" cy="18.5" r="2.5"/>
+                </svg>
+            </div>
+            <h3 class="feat-title">Reliable Delivery</h3>
+            <p class="feat-desc">We respect your time. Every order is delivered on schedule, packaged with care, and ready for you to wear with confidence and absolute pride.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ══════════ GALLERY ══════════ -->
+<section class="gallery pad" id="gallery">
+    <div class="gal-header">
+        <div>
+            <div class="eyebrow reveal"><span class="eyebrow-txt">Our Work</span></div>
+            <h2 class="sec-title lt reveal d1">Fashion <em>Gallery</em></h2>
+        </div>
+        <a href="#contact" class="btn btn-outline btn-arrow reveal d2">Order Yours</a>
+    </div>
+    <div class="gal-grid">
+
+        <div class="gal-item reveal" onclick="openLb('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&q=90')">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80" alt="Elegant gown">
+            <div class="gal-ov"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+        </div>
+        <div class="gal-item reveal d1" onclick="openLb('https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1200&q=90')">
+            <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=500&q=80" alt="Designer fashion">
+            <div class="gal-ov"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+        </div>
+        <div class="gal-item reveal d2" onclick="openLb('https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=1200&q=90')">
+            <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=500&q=80" alt="Event wear">
+            <div class="gal-ov"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+        </div>
+        <div class="gal-item reveal d1" onclick="openLb('https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=1200&q=90')">
+            <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&q=80" alt="Fashion portrait">
+            <div class="gal-ov"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+        </div>
+        <div class="gal-item reveal d2" onclick="openLb('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1200&q=90')">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500&q=80" alt="Luxury fashion">
+            <div class="gal-ov"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+        </div>
+        <div class="gal-item reveal d3" onclick="openLb('https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1200&q=90')">
+            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&q=80" alt="Native attire">
+            <div class="gal-ov"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+        </div>
+        <div class="gal-item reveal" onclick="openLb('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=1200&q=90')">
+            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500&q=80" alt="Style collection">
+            <div class="gal-ov"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+        </div>
+        <div class="gal-item reveal d1" onclick="openLb('https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=1200&q=90')">
+            <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=500&q=80" alt="Men's fashion">
+            <div class="gal-ov"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+        </div>
+        <div class="gal-item reveal d2" onclick="openLb('https://images.unsplash.com/photo-1594938298870-d5074a77d40a?w=1200&q=90')">
+            <img src="https://images.unsplash.com/photo-1594938298870-d5074a77d40a?w=500&q=80" alt="Corporate outfit">
+            <div class="gal-ov"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLb()">
+    <div class="lb-close" onclick="closeLb()">✕</div>
+    <img class="lb-img" id="lbImg" src="" alt="Gallery image" onclick="event.stopPropagation()">
+</div>
+
+<!-- ══════════ TESTIMONIALS ══════════ -->
+<section class="testimonials pad" id="testimonials">
+    <div class="test-header reveal">
+        <div class="eyebrow"><span class="eyebrow-txt">Client Reviews</span></div>
+        <h2 class="sec-title" style="margin-top:0.5rem;">What Our <em>Clients Say</em></h2>
+    </div>
+    <div class="test-grid">
+
+        <div class="test-card reveal d1">
+            <div class="test-q">"</div>
+            <p class="test-txt">Bravo Fashion House exceeded my expectations. The quality and finishing were outstanding — every detail was exactly as I imagined. I will definitely be ordering again.</p>
+            <div class="test-stars">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <div class="test-author">
+                <div class="test-av">
+                    <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&h=100&fit=crop&q=80" alt="Amaka">
+                </div>
+                <div>
+                    <div class="test-name">Amaka Okonkwo</div>
+                    <div class="test-role">Lagos, Nigeria</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-card reveal d2">
+            <div class="test-q">"</div>
+            <p class="test-txt">The fit was perfect and the service was incredibly professional from start to finish. My outfit for my sister's wedding was absolutely breathtaking.</p>
+            <div class="test-stars">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <div class="test-author">
+                <div class="test-av">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&q=80" alt="Zainab">
+                </div>
+                <div>
+                    <div class="test-name">Zainab Musa</div>
+                    <div class="test-role">Abuja, Nigeria</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-card reveal d3">
+            <div class="test-q">"</div>
+            <p class="test-txt">I received compliments everywhere I went. People couldn't believe how elegant and unique my outfit was. Bravo Fashion House truly understands style.</p>
+            <div class="test-stars">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <div class="test-author">
+                <div class="test-av">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&q=80" alt="Emmanuel">
+                </div>
+                <div>
+                    <div class="test-name">Emmanuel Duru</div>
+                    <div class="test-role">Jos, Nigeria</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ══════════ PROCESS ══════════ -->
+<section class="process pad" id="process">
+    <div class="proc-header reveal">
+        <div class="eyebrow"><span class="eyebrow-txt">How It Works</span></div>
+        <h2 class="sec-title lt" style="margin-top:0.5rem;">Simple <em>Ordering</em> Process</h2>
+    </div>
+    <div class="proc-steps">
+
+        <div class="proc-step reveal d1">
+            <div class="proc-num"><span class="proc-num-txt">I</span></div>
+            <h3 class="proc-title">Browse Designs</h3>
+            <p class="proc-desc">Explore our curated collections and get inspired by our portfolio of premium fashion pieces crafted for every occasion and style preference.</p>
+        </div>
+
+        <div class="proc-step reveal d2">
+            <div class="proc-num"><span class="proc-num-txt">II</span></div>
+            <h3 class="proc-title">Choose Your Style</h3>
+            <p class="proc-desc">Select your preferred design, fabric, and color palette. Our team will guide you through all available customization options available.</p>
+        </div>
+
+        <div class="proc-step reveal d3">
+            <div class="proc-num"><span class="proc-num-txt">III</span></div>
+            <h3 class="proc-title">Submit Measurements</h3>
+            <p class="proc-desc">Provide your measurements or visit us for a fitting session. Every measurement is recorded with precision for the most perfect fit.</p>
+        </div>
+
+        <div class="proc-step reveal d4">
+            <div class="proc-num"><span class="proc-num-txt">IV</span></div>
+            <h3 class="proc-title">Receive Your Outfit</h3>
+            <p class="proc-desc">Your bespoke outfit is crafted with care and delivered to you — ready to wear with full confidence and absolute elegance.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section class="contact pad" id="contact">
+    <div class="con-grid">
+        <!-- Info side -->
+        <div>
+            <div class="eyebrow reveal"><span class="eyebrow-txt">Get In Touch</span></div>
+            <h2 class="con-title reveal d1">Let's Create Something <em style="font-style:italic">Beautiful</em></h2>
+            <p class="con-body reveal d2">Ready to dress with confidence and class? Contact us today to discuss your custom order, ask questions, or book a consultation. We'd love to bring your vision to life.</p>
+
+            <div class="con-details reveal d2">
+                <div class="con-detail">
+                    <div class="con-ico">
+                        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </div>
+                    <div>
+                        <div class="con-lbl">Email</div>
+                        <div class="con-val">hello@bravofashionhouse.com</div>
+                    </div>
+                </div>
+                <div class="con-detail">
+                    <div class="con-ico">
+                        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.42 2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg>
+                    </div>
+                    <div>
+                        <div class="con-lbl">Phone</div>
+                        <div class="con-val">+234 800 000 0000</div>
+                    </div>
+                </div>
+                <div class="con-detail">
+                    <div class="con-ico">
+                        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <div>
+                        <div class="con-lbl">Location</div>
+                        <div class="con-val">Jos, Plateau State, Nigeria</div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://wa.me/2348000000000" target="_blank" class="wa-btn reveal d3">
+                <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Chat on WhatsApp
+            </a>
+
+            <div class="soc-links reveal d3">
+                <a href="#" class="soc-link" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="#" class="soc-link" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                </a>
+                <a href="#" class="soc-link" aria-label="TikTok">
+                    <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.73a4.85 4.85 0 01-1.01-.04z"/></svg>
+                </a>
+                <a href="#" class="soc-link" aria-label="Twitter / X">
+                    <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Form side -->
+        <div class="con-form reveal d2">
+            <div class="f-row">
+                <div class="f-group">
+                    <label class="f-label">First Name</label>
+                    <input type="text" class="f-input" placeholder="Your first name">
+                </div>
+                <div class="f-group">
+                    <label class="f-label">Last Name</label>
+                    <input type="text" class="f-input" placeholder="Your last name">
+                </div>
+            </div>
+            <div class="f-group">
+                <label class="f-label">Email Address</label>
+                <input type="email" class="f-input" placeholder="your@email.com">
+            </div>
+            <div class="f-group">
+                <label class="f-label">Phone Number</label>
+                <input type="tel" class="f-input" placeholder="+234 800 000 0000">
+            </div>
+            <div class="f-group">
+                <label class="f-label">What Are You Ordering?</label>
+                <select class="f-sel">
+                    <option value="" disabled selected>Select a collection</option>
+                    <option>Men's Fashion</option>
+                    <option>Women's Fashion</option>
+                    <option>Native Wear</option>
+                    <option>Luxury Occasion Wear</option>
+                    <option>Corporate Fashion</option>
+                    <option>Bespoke Designs</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="f-group">
+                <label class="f-label">Message</label>
+                <textarea class="f-ta" placeholder="Describe your design vision, event details, or any questions you have..."></textarea>
+            </div>
+            <button type="button" class="btn btn-gold btn-arrow f-submit" id="sendBtn" onclick="handleSend()">Send Message</button>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+    <div class="foot-top">
+        <div>
+            <div class="foot-logo">Bravo <span>Fashion</span> House</div>
+            <p class="foot-tag">Fashion crafted for confidence. Elegance defined by individuality. Every stitch tells your unique story.</p>
+            <div class="foot-soc">
+                <a href="#" class="foot-soc-link" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="#" class="foot-soc-link" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                </a>
+                <a href="#" class="foot-soc-link" aria-label="TikTok">
+                    <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.73a4.85 4.85 0 01-1.01-.04z"/></svg>
+                </a>
+            </div>
+        </div>
+        <div>
+            <div class="foot-col-title">Collections</div>
+            <ul class="foot-links">
+                <li><a href="#collections">Men's Fashion</a></li>
+                <li><a href="#collections">Women's Fashion</a></li>
+                <li><a href="#collections">Native Wear</a></li>
+                <li><a href="#collections">Luxury Occasion</a></li>
+                <li><a href="#collections">Corporate Fashion</a></li>
+                <li><a href="#collections">Bespoke Designs</a></li>
+            </ul>
+        </div>
+        <div>
+            <div class="foot-col-title">Company</div>
+            <ul class="foot-links">
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#process">How It Works</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </div>
+        <div>
+            <div class="foot-col-title">Contact</div>
+            <ul class="foot-links">
+                <li><a href="mailto:hello@bravofashionhouse.com">hello@bravofashionhouse.com</a></li>
+                <li><a href="tel:+2348000000000">+234 800 000 0000</a></li>
+                <li><a href="#contact">Jos, Plateau State</a></li>
+                <li><a href="#contact">Nigeria</a></li>
+            </ul>
+            <a href="https://wa.me/2348000000000" target="_blank"
+               style="display:inline-flex;align-items:center;gap:0.6rem;background:#25D366;color:#fff;
+                      padding:0.7rem 1.25rem;font-family:var(--font-b);font-size:0.65rem;font-weight:500;
+                      letter-spacing:0.1em;text-transform:uppercase;margin-top:1.5rem;transition:background 0.42s;">
+                <svg viewBox="0 0 24 24" style="width:.9rem;height:.9rem;fill:#fff;flex-shrink:0;">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+                WhatsApp Us
+            </a>
+        </div>
+    </div>
+    <div class="foot-bot">
+        <p class="foot-copy">© 2025 Bravo Fashion House. All rights reserved.</p>
+        <div class="foot-legal">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+    </div>
+</footer>
+
+<!-- ══════════ JS ══════════ -->
+<script>
+    // Sticky nav
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 70);
+    });
+
+    // Mobile menu
+    function toggleMob() { document.getElementById('mobileMenu').classList.toggle('open'); }
+    function closeMob()   { document.getElementById('mobileMenu').classList.remove('open'); }
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const ro = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('vis'); ro.unobserve(e.target); }
+        });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => ro.observe(el));
+
+    // Lightbox
+    function openLb(src) {
+        document.getElementById('lbImg').src = src;
+        document.getElementById('lightbox').classList.add('on');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeLb() {
+        document.getElementById('lightbox').classList.remove('on');
+        document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+    // Form demo
+    function handleSend() {
+        const btn = document.getElementById('sendBtn');
+        btn.textContent = 'Message Sent ✓';
+        btn.style.background = '#2D6A4F';
+        btn.style.pointerEvents = 'none';
+        setTimeout(() => {
+            btn.innerHTML = 'Send Message';
+            btn.className = 'btn btn-gold btn-arrow f-submit';
+            btn.style.background = '';
+            btn.style.pointerEvents = '';
+        }, 3200);
+    }
+</script>
+</body>
+</html>
